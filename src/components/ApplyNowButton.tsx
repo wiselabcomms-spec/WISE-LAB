@@ -10,7 +10,7 @@ import { usePrefersReducedMotion } from '@/lib/useTrackState'
  * are currently closed and guides them to stay updated for the next cycle.
  */
 // Set to false to hide the floating launcher when applications are closed.
-const SHOW_APPLY_NOW_BUTTON = false
+const SHOW_APPLY_NOW_BUTTON = true
 
 export function ApplyNowButton() {
   const reduce = usePrefersReducedMotion()

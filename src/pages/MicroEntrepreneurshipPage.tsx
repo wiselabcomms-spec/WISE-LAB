@@ -202,15 +202,16 @@ export function MicroEntrepreneurshipPage() {
 
           <Reveal delay={0.26}>
             <div className="mt-10 flex flex-wrap gap-4">
-              <button
-                type="button"
-                onClick={() => setIsApplyModalOpen(true)}
+              <a
+                href="https://redmarker.io/apply"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-full px-7 py-3 text-sm font-semibold text-white shadow-lg transition-all cursor-pointer"
                 style={{ background: C.deep, boxShadow: `0 8px 24px ${C.deep}44` }}
               >
                 Apply Now / رابطہ کریں
                 <ArrowRight className="h-4 w-4" />
-              </button>
+              </a>
               <a
                 href="#bootcamp-faq"
                 className="inline-flex items-center gap-2 rounded-full border border-black/20 bg-white/30 px-7 py-3 text-sm font-semibold text-black transition-all hover:bg-white/50"
@@ -397,15 +398,16 @@ export function MicroEntrepreneurshipPage() {
                 If you run or want to grow a micro, small, or home-based business — this programme
                 is for you, regardless of your education level or location.
               </p>
-              <button
-                type="button"
-                onClick={() => setIsApplyModalOpen(true)}
+              <a
+                href="https://redmarker.io/apply"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="mt-8 inline-flex items-center gap-2 rounded-full px-7 py-3 text-sm font-semibold text-white shadow-lg transition-all cursor-pointer"
                 style={{ background: C.deep, boxShadow: `0 8px 24px ${C.deep}44` }}
               >
                 Apply Now / رابطہ کریں
                 <ArrowRight className="h-4 w-4" />
-              </button>
+              </a>
             </Reveal>
 
             <Reveal delay={0.1}>
@@ -534,15 +536,16 @@ export function MicroEntrepreneurshipPage() {
               stage, any sector.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-4">
-              <button
-                type="button"
-                onClick={() => setIsApplyModalOpen(true)}
+              <a
+                href="https://redmarker.io/apply"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-full px-8 py-3.5 text-sm font-bold text-white shadow-lg transition-all hover:opacity-90 cursor-pointer"
                 style={{ background: C.deep }}
               >
                 Apply Now / رابطہ کریں
                 <ArrowRight className="h-4 w-4" />
-              </button>
+              </a>
               <Link
                 to="/incubation"
                 className="inline-flex items-center gap-2 rounded-full border border-black/20 bg-white/40 px-8 py-3.5 text-sm font-semibold text-black transition-all hover:bg-white/60"

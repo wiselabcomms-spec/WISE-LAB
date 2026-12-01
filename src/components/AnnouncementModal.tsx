@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { X, ArrowRight, Building2 } from 'lucide-react'
 
 // Set to false to hide the announcement modal when applications are closed.
-const SHOW_ANNOUNCEMENT_MODAL = false
+const SHOW_ANNOUNCEMENT_MODAL = true
 
 export function AnnouncementModal() {
   const [isOpen, setIsOpen] = useState(false)
