@@ -1,0 +1,17 @@
+{
+  "name": "WISE Lab",
+  "description": "Pakistan's national flagship platform advancing women-led startups, entrepreneurs, and micro-enterprises from potential to scale.",
+  "url": "https://wiselab.org.pk",
+  "resources": [
+    {
+      "name": "llms.txt",
+      "url": "https://wiselab.org.pk/llms.txt",
+      "type": "text/markdown"
+    },
+    {
+      "name": "Sitemap",
+      "url": "https://wiselab.org.pk/sitemap.xml",
+      "type": "application/xml"
+    }
+  ]
+}

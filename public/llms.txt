@@ -1,0 +1,21 @@
+# WISE Lab
+
+> Pakistan's national flagship platform advancing women-led startups, entrepreneurs, and micro-enterprises from potential to scale.
+
+## Programs
+- [Incubation](https://wiselab.org.pk/incubation): Support for women-led startups from idea to scale.
+- [Micro-Entrepreneurship](https://wiselab.org.pk/micro-entrepreneurship): Programs empowering women micro-entrepreneurs and MSMEs.
+
+## About
+- [Home](https://wiselab.org.pk/): Overview of WISE Lab's flagship platform and initiatives.
+- [Vision](https://wiselab.org.pk/vision): WISE Lab's long-term vision for women entrepreneurship in Pakistan.
+- [Mission](https://wiselab.org.pk/mission): WISE Lab's mission and strategic pillars.
+- [Behind the Wings](https://wiselab.org.pk/behind-the-wings): Meet the WISE Lab team and leadership.
+- [Our Partners](https://wiselab.org.pk/our-partners): Ecosystem and institutional partners.
+
+## Community & Resources
+- [Events](https://wiselab.org.pk/events): Upcoming and past WISE Lab events.
+- [Blog](https://wiselab.org.pk/blog): Stories, insights, and updates from the ecosystem.
+- [Become a Mentor](https://wiselab.org.pk/become-a-mentor): Join as a mentor for women founders.
+- [FAQs](https://wiselab.org.pk/faqs): Frequently asked questions about WISE Lab programs.
+- [Connect](https://wiselab.org.pk/connect): Contact and connect with WISE Lab.

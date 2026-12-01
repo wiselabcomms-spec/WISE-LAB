@@ -23,6 +23,14 @@ export const PROGRAMS_DROPDOWN = [
 /** Sub-items shown in the About Us dropdown / mobile accordion */
 export const ABOUT_US_DROPDOWN = [
   {
+    href: '/vision',
+    label: 'Our Vision',
+  },
+  {
+    href: '/mission',
+    label: 'Our Mission',
+  },
+  {
     href: '/behind-the-wings',
     label: 'Behind the Wings',
   },

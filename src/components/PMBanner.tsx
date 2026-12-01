@@ -595,9 +595,9 @@ export function PMBanner() {
                 </div>
                 <div className="hero-pm-caption-editorial">
                   <p className="caption-text">
-                    Under the vision of the Honorable Prime Minister of
-                    Pakistan, WISE Lab is funded under the Ministry of IT &amp;
-                    Telecom and Ignite.
+                    Under vision of the Honourable PM of Pakistan, Women
+                    Innovation &amp; Startup Empowerment (WISE) Lab is designed
+                    &amp; funded by Ministry of IT &amp; Telecom and Ignite.
                   </p>
                 </div>
               </div>
