@@ -19,7 +19,7 @@ const LOGO_SRC = '/wise-lab-logo.png'
 // — using this instead of cropping LOGO_SRC with CSS is what keeps the nav
 // mark from showing a slab of the full lockup's empty margin above the
 // wordmark (that margin was rendering as a big blank gap in the header).
-const MARK_SRC = '/wise-lab-mark.png'
+const MARK_SRC = '/wise-lab-logo-320h.webp'
 
 const FILTER: Record<Variant, string | undefined> = {
   color: undefined,
@@ -91,18 +91,11 @@ interface MarkProps {
 
 /** Butterfly mark (used in the nav next to an HTML wordmark). */
 export function WiseMark({ variant = 'color', animateIntro = false, className }: MarkProps) {
-  const mark = useKeyedImage(MARK_SRC)
+  const [failed, setFailed] = useState(false)
   const reduce = usePrefersReducedMotion()
 
-  if (mark === null) {
+  if (failed) {
     return <WiseMarkSVG variant={variant} animateIntro={animateIntro} className={className} />
-  }
-
-  if (mark === undefined) {
-    // Still loading — reserve a roughly-square box so nothing shifts, but
-    // don't paint the SVG fallback here: swapping it for the raster mark a
-    // beat later is what causes the visible "flash" (different artwork).
-    return <div className={className} style={{ aspectRatio: '1' }} />
   }
 
   const intro =
@@ -111,20 +104,18 @@ export function WiseMark({ variant = 'color', animateIntro = false, className }:
       : {}
 
   return (
-    <motion.div
+    <motion.img
       {...intro}
       transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-      className={className}
-      style={{ aspectRatio: String(mark.aspect) }}
-    >
-      <img
-        src={mark.src}
-        alt="WISE Lab"
-        className="h-full w-full object-contain"
-        style={{ filter: FILTER[variant] }}
-        draggable={false}
-      />
-    </motion.div>
+      src={MARK_SRC}
+      alt="WISE Lab"
+      width={289}
+      height={320}
+      onError={() => setFailed(true)}
+      className={cn('object-contain', className)}
+      style={{ filter: FILTER[variant] }}
+      draggable={false}
+    />
   )
 }
 

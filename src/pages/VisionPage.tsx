@@ -24,7 +24,7 @@ const MotionLink = motion(Link)
 const HORIZON_STATS = [
   { value: '5 Years', unit: 'Programme Mandate', label: 'Nationally connected founder pipeline' },
   { value: '100+', unit: 'Startup Graduates', label: 'Women-led tech ventures over 5 years' },
-  { value: '1,000', unit: 'Entrepreneurs', label: 'MSMEs trained across Pakistan' },
+  { value: '1,000+', unit: 'Entrepreneurs', label: 'MSMEs trained across Pakistan' },
   { value: 'All', unit: 'Regions', label: 'Urban, rural & underserved communities' },
 ] as const
 

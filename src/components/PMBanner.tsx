@@ -1,6 +1,9 @@
 'use client'
 
 import { useEffect, useRef, useCallback } from 'react'
+import { motion } from 'framer-motion'
+import { ArrowRight, ArrowDownRight } from 'lucide-react'
+import { CountUp } from '@/components/CountUp'
 
 // ─── Pre-baked SVG path data (generated with opentype.js from Caveat Bold) ───
 const WORD_PATHS: Record<string, { totalWidth: number; viewH: number; letters: { char: string; d: string }[] }> = {
@@ -239,373 +242,189 @@ function StrokeTypedText() {
 /* ============================================================
    PMBanner – Bespoke Hero
    ============================================================ */
-const styles = `
-.bespoke-hero {
-  --color-teal: #2C7A70;
-  --color-purple: #4A2E3D;
-  --color-coral: #E38470;
-  --color-plum: #4A2E3D;
-  --color-bg-dark: #120a21;
-  --color-white: #ffffff;
-}
 
-.bespoke-hero {
-  position: relative;
-  overflow: hidden;
-  background: #ffffff;
-  min-height: 100svh;
-  display: flex;
-  align-items: center;
-  isolation: isolate;
-}
-
-.hero-glow-orb {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(120px);
-  pointer-events: none;
-  z-index: 0;
-  will-change: transform;
-}
-.glow-teal {
-  width: 600px; height: 600px;
-  background: rgba(44, 122, 112, 0.08);
-  top: -15%; left: -10%;
-  animation: orb-drift-teal 12s ease-in-out infinite alternate;
-}
-.glow-purple {
-  width: 500px; height: 500px;
-  background: rgba(74, 46, 61, 0.06);
-  top: 30%; right: -5%;
-  animation: orb-drift-purple 14s ease-in-out infinite alternate;
-}
-.glow-coral {
-  width: 450px; height: 450px;
-  background: rgba(227, 132, 112, 0.08);
-  bottom: -10%; left: 30%;
-  animation: orb-drift-coral 16s ease-in-out infinite alternate;
-}
-
-@keyframes orb-drift-teal {
-  0% { transform: translate(0, 0) scale(1); }
-  100% { transform: translate(60px, 40px) scale(1.12); }
-}
-@keyframes orb-drift-purple {
-  0% { transform: translate(0, 0) scale(1); }
-  100% { transform: translate(-50px, 30px) scale(1.08); }
-}
-@keyframes orb-drift-coral {
-  0% { transform: translate(0, 0) scale(1); }
-  100% { transform: translate(40px, -30px) scale(1.15); }
-}
-
-.hero-background-noise {
-  position: absolute; inset: 0; z-index: 1;
-  pointer-events: none; opacity: 0.04; mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-.hero-grid-container {
-  position: relative; z-index: 2;
-  display: grid; grid-template-columns: 1fr;
-  gap: 3rem; align-items: center;
-  padding-top: 6rem; padding-bottom: 4rem;
-  width: 100%; max-width: 1200px;
-  margin: 0 auto;
-  padding-left: 1.5rem; padding-right: 1.5rem;
-}
-
-@media (min-width: 1024px) {
-  .hero-grid-container {
-    grid-template-columns: 1fr 1fr;
-    gap: 4rem; padding-top: 4rem; padding-bottom: 4rem;
-  }
-}
-
-.hero-left-col {
-  display: flex; flex-direction: column; gap: 2.5rem;
-}
-
-@media (min-width: 1024px) {
-  .hero-left-col {
-    align-self: flex-start;
-    margin-top: -2.5rem;
-  }
-}
-
-.hero-typography-layer {
-  display: flex; flex-direction: column;
-}
-
-.hero-title-bespoke {
-  font-family: 'Outfit', 'Inter', system-ui, sans-serif;
-  font-weight: 800;
-  font-size: clamp(2.5rem, 6vw, 4.5rem);
-  line-height: 1; letter-spacing: -0.03em; margin: 0;
-}
-
-.hero-title-line {
-  display: block; margin-bottom: 0.15em;
-}
-
-.text-coral {
-  color: #FF8A65;
-}
-
-.text-teal {
-  color: #2E8C8A;
-}
-
-.text-purple-accent { color: #4A2E3D; }
-
-.hero-title-line.line-2 {
-  display: flex; align-items: baseline; flex-wrap: nowrap;
-  column-gap: 0.12em;
-}
-
-.hero-typed-wrapper {
-  display: inline-flex; align-items: baseline;
-  position: relative; vertical-align: baseline;
-  min-height: 1.15em; white-space: nowrap;
-}
-
-.hero-foreground {
-  display: flex; flex-direction: column; gap: 2rem;
-}
-
-.hero-mission-editorial {
-  display: flex; flex-direction: column; gap: 0.5rem;
-  border-left: 2px solid var(--color-teal);
-  padding-left: 1rem;
-}
-
-.eyebrow-small {
-  font-family: 'Inter', system-ui, sans-serif;
-  font-size: 11px; font-weight: 600;
-  text-transform: uppercase; letter-spacing: 0.18em;
-  color: var(--color-teal);
-}
-
-.mission-text {
-  font-family: 'Inter', system-ui, sans-serif;
-  color: #808080;
-  font-size: 1.05rem; line-height: 1.7;
-  max-width: 480px; margin: 0;
-}
-
-.hero-cta-group {
-  display: flex; align-items: center;
-  gap: 1.25rem; flex-wrap: wrap;
-}
-
-@property --angle {
-  syntax: "<angle>"; inherits: true; initial-value: 0deg;
-}
-
-.gs-container {
-  position: relative; display: inline-flex;
-  align-items: center; justify-content: center;
-  border-radius: 100px; padding: 2px;
-  overflow: hidden; cursor: pointer;
-  text-decoration: none; z-index: 1;
-  background: rgba(0, 0, 0, 0.05);
-}
-
-.gs-container::before {
-  content: ""; position: absolute;
-  top: 50%; left: 50%;
-  transform: translate(-50%, -50%);
-  width: 300%; aspect-ratio: 1 / 1;
-  background: conic-gradient(
-    from var(--angle),
-    transparent 0%, transparent 75%,
-    var(--color-teal) 95%, var(--color-white) 100%
-  );
-  animation: rotate-border 2.5s linear infinite;
-  z-index: -1;
-}
-
-.gs-content {
-  background: #FF8A65; border-radius: 98px;
-  padding: 14px 28px; display: flex;
-  align-items: center; gap: 12px;
-  color: white;
-  font-family: 'Inter', system-ui, sans-serif;
-  font-weight: 600; font-size: 16px;
-  letter-spacing: 0.5px; z-index: 2;
-  width: 100%; height: 100%;
-  transition: background 0.3s ease;
-}
-
-.gs-container:hover .gs-content { background: #e67c5b; }
-
-@keyframes rotate-border {
-  from { --angle: 0deg; }
-  to { --angle: 360deg; }
-}
-
-
-.hero-right-col {
-  display: flex; justify-content: flex-end;
-  align-items: flex-start; width: 100%;
-}
-
-.hero-object-layer {
-  width: 100%; max-width: 490px;
-}
-
-@media (min-width: 1024px) {
-  .hero-object-layer { margin-top: -5rem; margin-right: -3rem; }
-}
-
-.hero-visual-showcase { width: 100%; position: relative; }
-
-.hero-pm-showcase-frame {
-  position: relative;
-  display: flex; flex-direction: column;
-  align-items: center;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-@media (max-width: 1023px) {
-  .hero-pm-showcase-frame { padding: 0; }
-}
-
-.hero-pm-image-wrapper {
-  position: relative; width: 100%;
-  display: flex; justify-content: center; align-items: center;
-}
-
-.hero-pm-portrait {
-  width: 100%; max-width: 100%; height: auto;
-  object-fit: cover; display: block; margin: 0 auto;
-}
-
-.hero-pm-caption-editorial {
-  position: absolute; bottom: 1.25rem;
-  left: 50%; transform: translateX(-50%);
-  width: calc(100% - 2.5rem); max-width: 430px;
-  display: flex; align-items: center; gap: 0.85rem;
-  padding: 0.75rem 1.15rem; background: #ffffff;
-  border: 1.5px solid rgba(44, 122, 112, 0.35);
-  border-radius: 14px;
-  box-shadow: 0 12px 30px -6px rgba(0, 0, 0, 0.1);
-  z-index: 10;
-}
-
-.caption-badge-pk {
-  font-family: 'Inter', system-ui, sans-serif;
-  font-size: 0.82rem; font-weight: 700;
-  color: #1a1a1a; letter-spacing: 0.04em;
-  padding-right: 0.85rem;
-  border-right: 1px solid rgba(0, 0, 0, 0.12);
-  flex-shrink: 0; line-height: 1;
-}
-
-.caption-text {
-  font-family: 'Inter', system-ui, sans-serif;
-  font-size: 0.72rem; line-height: 1.45;
-  color: rgba(0, 0, 0, 0.7); margin: 0;
-}
-
-@media (max-width: 1023px) {
-  .hero-grid-container { text-align: center; }
-  .hero-left-col { align-items: center; }
-  .hero-mission-editorial { align-items: center; }
-  .mission-text { text-align: center; }
-  .hero-cta-group { justify-content: center; }
-  .hero-object-layer { max-width: 400px; margin: 0 auto; }
-  .hero-title-bespoke { font-size: clamp(2.4rem, 10vw, 3.6rem); }
-}
-
-.hero-title-line {
-  animation: slide-up-fade 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-.hero-title-line.line-1 { animation-delay: 0.15s; }
-.hero-title-line.line-2 { animation-delay: 0.35s; }
-.hero-foreground { animation: slide-up-fade 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.55s both; }
-.hero-pm-showcase-frame { animation: slide-up-fade 1s cubic-bezier(0.16, 1, 0.3, 1) 0.7s both; }
-
-@keyframes slide-up-fade {
-  from { opacity: 0; transform: translateY(28px); }
-  to { opacity: 1; transform: none; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-glow-orb,
-  .hero-title-line,
-  .hero-foreground,
-  .hero-pm-showcase-frame { animation: none !important; opacity: 1 !important; transform: none !important; }
-  .gs-container::before { animation: none !important; }
-}
-`
+const HERO_HIGHLIGHTS = [
+  { value: '1,000', label: 'Women Trained', sub: 'Over 5 Years', color: '#6C1D7A' },
+  { value: 'PKR 2M', label: 'Startup Grant', sub: 'Per Selected Startup', color: '#2C7A70' },
+  { value: 'All', label: 'Regions', sub: 'Nationwide Reach', color: '#D97736' },
+]
 
 export function PMBanner() {
   return (
-    <section className="bespoke-hero">
-      <style dangerouslySetInnerHTML={{ __html: styles }} />
+    <section className="relative isolate overflow-hidden bg-gradient-to-b from-[#FAF7FC] via-white to-white pt-8 pb-14 md:pt-12 md:pb-20 lg:py-16">
+      {/* Subtle architectural dot-grid backdrop */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-20 opacity-60"
+        style={{
+          backgroundImage: 'radial-gradient(rgba(74, 46, 61, 0.11) 1px, transparent 1px)',
+          backgroundSize: '24px 24px',
+          maskImage: 'radial-gradient(ellipse 80% 75% at 50% 45%, black 35%, transparent 100%)',
+          WebkitMaskImage: 'radial-gradient(ellipse 80% 75% at 50% 45%, black 35%, transparent 100%)',
+        }}
+      />
 
-      {/* Atmospheric glow orbs */}
-      <div className="hero-glow-orb glow-teal" />
-      <div className="hero-glow-orb glow-purple" />
-      <div className="hero-glow-orb glow-coral" />
-      <div className="hero-background-noise" />
+      {/* Atmospheric ambient washes */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-32 -top-24 -z-10 h-[440px] w-[440px] rounded-full blur-[110px]"
+        style={{ background: 'rgba(108, 29, 122, 0.09)' }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-24 top-10 -z-10 h-[460px] w-[460px] rounded-full blur-[120px]"
+        style={{ background: 'rgba(44, 122, 112, 0.10)' }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-0 left-1/3 -z-10 h-[320px] w-[320px] rounded-full blur-[110px]"
+        style={{ background: 'rgba(255, 138, 101, 0.09)' }}
+      />
 
-      <div className="hero-grid-container container">
+      <div className="container-wise relative z-10">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* ---- Left column: Editorial headline, mission, CTAs & highlights ---- */}
+          <div className="flex flex-col items-center text-center lg:col-span-7 lg:items-start lg:text-left">
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+              className="inline-flex items-center gap-2 rounded-full border border-[#6C1D7A]/15 bg-white/85 px-4 py-1.5 shadow-sm backdrop-blur-sm"
+            >
+              <span className="h-2 w-2 rounded-full bg-[#6C1D7A]" />
+              <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-[#6C1D7A]">
+                Women Innovation &amp; Startup Empowerment Lab
+              </span>
+            </motion.div>
 
-        {/* ---- Left column: Typography + CTA ---- */}
-        <div className="hero-left-col">
-          <div className="hero-typography-layer">
-            <h1 className="hero-title-bespoke">
-              <div className="hero-title-line line-1">
-                <span className="text-black">Her Idea.</span>
-              </div>
-              <div className="hero-title-line line-2">
-                <span className="text-black">Her</span>
-                {/* <StrokeTypedText /> */}
-                <span className="text-[#6C1D7A]"> Enterprise.</span>
-              </div>
-            </h1>
-          </div>
+            <motion.h1
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.75, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+              className="mt-5 font-display text-[clamp(2.65rem,5.5vw,4.5rem)] font-extrabold leading-[1.02] tracking-[-0.03em] text-black"
+            >
+              <span className="block">Her Idea.</span>
+              <span className="mt-1 block">
+                Her <span className="text-[#6C1D7A]">Enterprise.</span>
+              </span>
+            </motion.h1>
 
-          <div className="hero-foreground">
-            {/* Mission statement */}
-            <div className="hero-mission-editorial">
-              <span className="eyebrow-small">THE MISSION</span>
-              <p className="mission-text">
-                Pakistan&apos;s premier physical incubation center designed
-                exclusively for women building high-growth startups and
-                sustainable MSMEs.
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.75, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              className="mt-6 max-w-xl border-l-2 border-[#2C7A70] pl-4 text-left"
+            >
+              <span className="block font-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-[#2C7A70]">
+                The Mission
+              </span>
+              <p className="mt-1.5 text-[15.5px] leading-relaxed text-black/70 md:text-[16.5px]">
+                Pakistan&apos;s premier physical incubation center designed exclusively for women
+                building high-growth startups and sustainable MSMEs.
               </p>
-            </div>
-          </div>
-        </div>
+            </motion.div>
 
-        {/* ---- Right column: PM showcase ---- */}
-        <div className="hero-right-col">
-          <div className="hero-object-layer">
-            <div className="hero-visual-showcase">
-              <div className="hero-pm-showcase-frame">
-                <div className="hero-pm-image-wrapper">
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.75, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
+              className="mt-7 flex flex-wrap items-center justify-center gap-3.5 lg:justify-start"
+            >
+              <a
+                href="https://redmarker.io/apply"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-2 rounded-full bg-[#6C1D7A] px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-[#6C1D7A]/25 transition-all hover:-translate-y-0.5 hover:bg-[#581664] hover:shadow-xl hover:shadow-[#6C1D7A]/35"
+              >
+                Apply Now
+                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+              </a>
+              <a
+                href="#hero"
+                className="group inline-flex items-center gap-2 rounded-full border border-black/15 bg-white/90 px-6 py-3.5 text-sm font-semibold text-black shadow-sm transition-all hover:-translate-y-0.5 hover:border-[#2C7A70]/40 hover:bg-[#F6FAF9]"
+              >
+                Explore Programs
+                <ArrowDownRight className="h-4 w-4 text-[#2C7A70] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
+              </a>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.75, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
+              className="mt-8 grid w-full max-w-xl grid-cols-3 divide-x divide-black/10 rounded-2xl border border-black/[0.07] bg-white/90 py-4 shadow-[0_12px_32px_-14px_rgba(74,46,61,0.12)] backdrop-blur-sm"
+            >
+              {HERO_HIGHLIGHTS.map((item) => (
+                <div key={item.label} className="flex flex-col items-center px-2 text-center sm:px-4">
+                  <span
+                    className="font-display text-xl font-bold leading-none tabular-nums sm:text-2xl"
+                    style={{ color: item.color }}
+                  >
+                    <CountUp value={item.value} />
+                  </span>
+                  <span className="mt-1.5 text-[11px] font-semibold uppercase tracking-wider text-black/75 sm:text-xs">
+                    {item.label}
+                  </span>
+                  <span className="mt-0.5 hidden text-[11px] text-black/50 sm:block">
+                    {item.sub}
+                  </span>
+                </div>
+              ))}
+            </motion.div>
+          </div>
+
+          {/* ---- Right column: Framed PM showcase ---- */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.85, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
+            className="flex justify-center lg:col-span-5 lg:justify-end"
+          >
+            <div className="relative w-full max-w-[430px]">
+              {/* Decorative layered frame accents */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-3 -z-10 rounded-[34px] bg-gradient-to-br from-[#6C1D7A]/12 via-[#2C7A70]/10 to-[#FF8A65]/14 blur-md"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-3 -right-3 top-3 left-3 -z-10 hidden rounded-[28px] border border-[#2C7A70]/25 sm:block"
+              />
+
+              {/* Showcase card */}
+              <div className="overflow-hidden rounded-[26px] border border-black/[0.08] bg-white p-3 shadow-[0_24px_60px_-15px_rgba(74,46,61,0.16)]">
+                <div className="overflow-hidden rounded-[18px] bg-[#f4f1f5]">
                   <img
                     alt="Prime Minister"
-                    className="hero-pm-portrait"
+                    className="block aspect-[4/4.1] w-full object-cover object-top"
                     src="/images/pmupdatedpic.jpeg"
                   />
                 </div>
-                <div className="hero-pm-caption-editorial">
-                  <p className="caption-text">
-                    Under vision of the Honourable PM of Pakistan, Women
-                    Innovation &amp; Startup Empowerment (WISE) Lab is designed
-                    &amp; funded by Ministry of IT &amp; Telecom and Ignite.
+
+                <div className="mt-3 rounded-[16px] border border-[#2C7A70]/15 bg-gradient-to-r from-[#F5FAF9] to-[#FAF7FB] px-4 py-3.5">
+                  <div className="flex items-center gap-2">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#2C7A70]" />
+                    <span className="font-sans text-[10px] font-bold uppercase tracking-[0.15em] text-[#2C7A70]">
+                      National Flagship Initiative
+                    </span>
+                  </div>
+                  <p className="mt-1.5 font-sans text-[12px] leading-relaxed text-black/75">
+                    Under vision of the Honourable PM of Pakistan, Women Innovation &amp; Startup
+                    Empowerment (WISE) Lab is designed &amp; funded by Ministry of IT &amp; Telecom
+                    and Ignite.
                   </p>
                 </div>
               </div>
             </div>
-          </div>
+          </motion.div>
         </div>
-
       </div>
+
+      {/* Subtle bottom divider */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-black/10 to-transparent"
+      />
     </section>
   )
 }

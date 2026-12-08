@@ -23,8 +23,8 @@ const MotionLink = motion(Link)
 const MANDATE_STATS = [
   { value: '20+', unit: 'Startups / Year', label: 'Graduating through 6-month cohorts' },
   { value: '~100', unit: 'Startup Pipeline', label: 'Women-led graduates over 5 years' },
-  { value: '200', unit: 'Trained / Year', label: 'Entrepreneurs & MSMEs annually' },
-  { value: '1,000', unit: 'Nationwide Goal', label: 'Women empowered across Pakistan' },
+  { value: '200+', unit: 'Trained / Year', label: 'Entrepreneurs & MSMEs annually' },
+  { value: '1,000+', unit: 'Nationwide Goal', label: 'Women empowered across Pakistan' },
 ] as const
 
 const GOALS = [

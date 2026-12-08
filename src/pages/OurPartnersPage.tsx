@@ -8,7 +8,7 @@ import { breadcrumbSchema } from '@/lib/structuredData'
 
 export function OurPartnersPage() {
   useDocumentMeta({
-    title: 'Our Partners — WISE Lab',
+    title: 'Our Partners | WISE Lab',
     description:
       'Meet the consortium of partners powering WISE Lab: JazzWorld, Mobilink Bank, Change Mechanics, MoITT, and Ignite.',
     path: '/our-partners',

@@ -3,7 +3,6 @@ import { createPortal } from 'react-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Menu, X, ChevronDown } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
-import { WiseMark } from './WiseLabLogo'
 
 import { NAV_LINKS, PROGRAMS_DROPDOWN, ABOUT_US_DROPDOWN, HAPPENINGS_DROPDOWN } from '@/lib/nav'
 import { cn } from '@/lib/utils'
@@ -93,7 +92,6 @@ export function Nav() {
   }
 
   const lightText = false
-  const logoVariant = 'color'
 
   /** True if this nav link's page-route matches the current pathname */
   function isActivePage(href: string | null) {
@@ -121,7 +119,7 @@ export function Nav() {
             aria-label="WISE Lab home"
             className="flex items-center gap-3 shrink-0"
           >
-            <WiseMark variant={logoVariant} className="h-[48px] -my-[6px] w-auto sm:h-[60px] sm:-my-[8px] xl:h-[75px] xl:-my-[9.5px] 2xl:h-[86px] 2xl:-my-[11px] origin-left" />
+            <img src="/wise-lab-logo-320h.webp" alt="WISE Lab" className="h-[40px] w-auto sm:h-[48px] xl:h-[58px] 2xl:h-[66px] object-contain origin-left" />
           </Link>
 
           {/* Desktop links */}
@@ -380,9 +378,9 @@ export function Nav() {
         {/* Right side: Logos + Mobile / tablet menu trigger */}
         <div className="flex items-center gap-3 sm:gap-4 xl:gap-6">
           <div className="flex items-center gap-4 sm:gap-5 xl:gap-6">
-            <img src="/Ministry-03.png" alt="Ministry" className="h-[100px] sm:h-[123px] xl:h-[134px] 2xl:h-[156px] -my-[32px] sm:-my-[39px] xl:-my-[43px] 2xl:-my-[50px] w-auto object-contain max-w-none" />
+            <img src="/Ministry-03.webp" alt="Ministry" className="h-[100px] sm:h-[123px] xl:h-[134px] 2xl:h-[156px] -my-[32px] sm:-my-[39px] xl:-my-[43px] 2xl:-my-[50px] w-auto object-contain max-w-none" />
             <div className={cn("w-[1.5px] h-5 sm:h-7 xl:h-9 rounded-full transition-colors", lightText ? "bg-white/30" : "bg-plum/20")} />
-            <img src="/Ignite-06.png" alt="Ignite" className="h-[79px] sm:h-[97px] xl:h-[105px] 2xl:h-[123px] -my-[21px] sm:-my-[26px] xl:-my-[28px] 2xl:-my-[33px] w-auto object-contain max-w-none" />
+            <img src="/Ignite-06.webp" alt="Ignite" className="h-[79px] sm:h-[97px] xl:h-[105px] 2xl:h-[123px] -my-[21px] sm:-my-[26px] xl:-my-[28px] 2xl:-my-[33px] w-auto object-contain max-w-none" />
           </div>
 
           <button
@@ -431,7 +429,7 @@ export function Nav() {
               className="fixed right-0 top-0 z-[70] flex h-[100dvh] w-[84%] max-w-sm flex-col border-l border-plum/10 bg-white shadow-2xl"
             >
               <div className="flex items-center justify-between px-6 py-4">
-                <WiseMark variant="color" className="h-16 w-auto" />
+                <img src="/wise-lab-logo-320h.webp" alt="WISE Lab" className="h-16 w-auto object-contain" />
                 <button
                   ref={closeButtonRef}
                   type="button"

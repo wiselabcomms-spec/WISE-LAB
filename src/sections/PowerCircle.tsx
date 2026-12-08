@@ -17,7 +17,7 @@ const PARTNERS: PartnerItem[] = [
   {
     name: 'JazzWorld',
     role: 'Consortium Lead',
-    logo: '/partners/jazz.png',
+    logo: '/partners/jazz.webp',
     description:
       'Pakistan’s leading digital connectivity company, bringing technological expertise, nationwide reach, and enterprise innovation to the WISE Lab consortium.',
     logoClass: 'h-[128px] md:h-[140px] w-auto object-contain',
@@ -27,7 +27,7 @@ const PARTNERS: PartnerItem[] = [
   {
     name: 'Mobilink Bank',
     role: 'Co-Lead Partner',
-    logo: '/partners/mobilink-mmbl.png',
+    logo: '/partners/mobilink-mmbl.webp',
     description:
       'Pakistan’s leading digital microfinance bank, advancing financial inclusion, digital banking, and growth opportunities for women entrepreneurs and MSMEs.',
     logoClass: 'h-[96px] md:h-[118px] w-auto object-contain',
@@ -37,7 +37,7 @@ const PARTNERS: PartnerItem[] = [
   {
     name: 'Change Mechanics',
     role: 'Managing Partner',
-    logo: '/partners/change-mechanics.png',
+    logo: '/partners/change-mechanics.webp',
     description:
       'An innovation and ecosystem-development organization bringing programme design, entrepreneurship support, and implementation expertise to WISE Lab.',
     // wide horizontal lockup with heavy internal padding — needs the full
@@ -52,7 +52,7 @@ const FUNDERS: PartnerItem[] = [
   {
     name: 'Ministry of IT & Telecommunication (MoITT)',
     role: 'Initiated by',
-    logo: '/partners/moitt.png',
+    logo: '/partners/moitt.webp',
     description:
       'The Government of Pakistan’s lead ministry for shaping national technology policy, accelerating digital transformation, and enabling inclusive economic development.',
     // lead funder — reads larger than Ignite, whose chunky wordmark would
@@ -64,7 +64,7 @@ const FUNDERS: PartnerItem[] = [
   {
     name: 'Ignite – National Technology Fund',
     role: 'Funded by',
-    logo: '/partners/ignite.png',
+    logo: '/partners/ignite.webp',
     description:
       'The government-backed funding and innovation agency supporting technology startups, entrepreneurship, research, and incubation ecosystems across Pakistan.',
     logoClass: 'max-h-[82%] max-w-[280px]',
@@ -215,7 +215,7 @@ export function PowerCircle() {
 
             <Reveal delay={0.1} className="lg:col-span-5">
               <p className="text-pretty text-base leading-relaxed text-plum/75 md:text-[17px]">
-                A premier alliance committed to women-led innovation, access, enterprise, and inclusive growth — because when the right rooms open, women-led businesses don&apos;t just enter them. They transform them.
+                A premier alliance committed to women-led innovation, access, enterprise, and inclusive growth, because when the right rooms open, women-led businesses don&apos;t just enter them. They transform them.
               </p>
             </Reveal>
           </div>
